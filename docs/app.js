@@ -12,7 +12,7 @@ const QUESTION_SETS = {
     ],
   },
   ai: {
-    label: "AI, machine learning and agents",
+    label: "AI, ML and Agents",
     file: "questions-ai.json",
     rounds: [
       { title: "Artificial intelligence", start: 1, end: 10, prompt: "True or false?" },
