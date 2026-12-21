@@ -1,4 +1,5 @@
 const CONFIDENCE_LEVELS = [55, 65, 75, 85, 95];
+const ACCESS_SESSION_KEY = "calibration-lab-access";
 
 const QUESTION_SETS = {
   general: {
@@ -366,4 +367,93 @@ elements.set.addEventListener("change", () => {
 elements.questions.addEventListener("change", handleAnswerChange);
 elements.submit.addEventListener("click", showResults);
 document.querySelector("#again").addEventListener("click", resetQuiz);
-loadQuestionSet(selectedSet);
+
+function getDailyCode(date) {
+  const dateParts = [
+    date.getFullYear() % 100,
+    date.getMonth() + 1,
+    date.getDate(),
+  ];
+  const dateNumber = Number(dateParts.map((part) => String(part).padStart(2, "0")).join(""));
+  return String(dateNumber * 40).padStart(6, "0").slice(0, 6);
+}
+
+function unlockQuiz() {
+  document.querySelector("#access-gate").hidden = true;
+  document.querySelector("#quiz").hidden = false;
+  loadQuestionSet(selectedSet);
+}
+
+const accessError = document.querySelector("#access-error");
+const pinInputs = Array.from(document.querySelectorAll(".pin-inputs input"));
+pinInputs.forEach((input, index) => {
+  input.addEventListener("focus", () => input.select());
+  input.addEventListener("input", () => {
+    if (input.value && !/^\d$/.test(input.value)) {
+      input.value = "";
+      accessError.textContent = "Enter digits only.";
+      return;
+    }
+    accessError.textContent = "";
+    if (input.value && index < pinInputs.length - 1) {
+      pinInputs[index + 1].focus();
+    }
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Backspace" && !input.value && index > 0) {
+      event.preventDefault();
+      pinInputs[index - 1].value = "";
+      pinInputs[index - 1].focus();
+    } else if (event.key === "ArrowLeft" && index > 0) {
+      event.preventDefault();
+      pinInputs[index - 1].focus();
+    } else if (event.key === "ArrowRight" && index < pinInputs.length - 1) {
+      event.preventDefault();
+      pinInputs[index + 1].focus();
+    }
+  });
+  input.addEventListener("paste", (event) => {
+    event.preventDefault();
+    const text = event.clipboardData.getData("text").trim();
+    if (!/^\d+$/.test(text)) {
+      accessError.textContent = "Paste digits only.";
+      return;
+    }
+    const start = text.length === pinInputs.length ? 0 : index;
+    if (text.length > pinInputs.length - start) {
+      accessError.textContent = "The pasted code is too long.";
+      return;
+    }
+    for (let offset = 0; offset < text.length; offset++) {
+      pinInputs[start + offset].value = text[offset];
+    }
+    accessError.textContent = "";
+    pinInputs[Math.min(start + text.length, pinInputs.length - 1)].focus();
+  });
+});
+document.querySelector("#access-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const code = pinInputs.map((input) => input.value).join("");
+  if (!/^\d{6}$/.test(code) || code !== getDailyCode(new Date())) {
+    accessError.textContent = "Enter the correct six-digit security code.";
+    return;
+  }
+
+  try {
+    sessionStorage.setItem(ACCESS_SESSION_KEY, "unlocked");
+  } catch (error) {
+    accessError.textContent = "Browser session storage is unavailable. Enable it and try again.";
+    console.error(error);
+    return;
+  }
+  unlockQuiz();
+});
+
+try {
+  if (sessionStorage.getItem(ACCESS_SESSION_KEY) === "unlocked") {
+    unlockQuiz();
+  }
+} catch (error) {
+  accessError.textContent = "Browser session storage is unavailable. Enable it and try again.";
+  console.error(error);
+}
