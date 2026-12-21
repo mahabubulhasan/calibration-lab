@@ -32,6 +32,7 @@ let chart;
 let timerDeadline;
 let timerInterval;
 let completionTimeMs;
+let pdfExportInProgress = false;
 
 const elements = {
   set: document.querySelector("#question-set"),
@@ -190,26 +191,6 @@ function calculateStats() {
   return { stats, totalCorrect };
 }
 
-function renderReview() {
-  return questions
-    .map((question) => {
-      const answer = answers[question.id];
-      const isCorrect = answer.a === question.correct;
-      const status = isCorrect ? "✓ Correct" : "× Incorrect";
-      const statusClass = isCorrect ? "ok" : "bad";
-
-      return `
-        <div class="reviewitem">
-          <b class="${statusClass}">${status} · ${question.id}. ${question.text}</b>
-          Your answer: ${question.options[answer.a]}
-          · Correct: ${question.options[question.correct]}
-          · ${answer.c}% sure<br>${question.explanation}
-        </div>
-      `;
-    })
-    .join("");
-}
-
 function renderConfidenceTable(stats) {
   return stats
     .map(
@@ -349,7 +330,6 @@ function showResults() {
   document.querySelector("#bestnote").textContent =
     `${best.acc.toFixed(1)}% actual accuracy`;
   document.querySelector("#table").innerHTML = renderConfidenceTable(stats);
-  document.querySelector("#review").innerHTML = renderReview();
   renderCalibrationSummary(stats);
 
   document.querySelector("#quiz").hidden = true;
@@ -357,6 +337,72 @@ function showResults() {
 
   renderCalibrationChart(stats);
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function downloadResultsPdf() {
+  if (pdfExportInProgress) return;
+  pdfExportInProgress = true;
+  const errorMessage = document.querySelector("#download-error");
+  const downloadButton = document.querySelector("#download-pdf");
+  const retakeButton = document.querySelector("#again");
+  errorMessage.textContent = "";
+  downloadButton.disabled = true;
+  retakeButton.disabled = true;
+  try {
+    if (!window.jspdf?.jsPDF || !window.html2canvas) {
+      throw new Error("The PDF export libraries could not be loaded.");
+    }
+
+    await document.fonts.ready;
+    chart.stop();
+    chart.update("none");
+    const body = document.body;
+    const bodyTop = body.getBoundingClientRect().top;
+    const breaks = Array.from(body.querySelectorAll(
+      "header, .hero, .resulthead, .summary, .calibration-summary, .columns .panel, footer",
+    ), (element) => element.getBoundingClientRect().bottom - bodyTop);
+    const canvas = await window.html2canvas(body, {
+      scale: 2,
+      backgroundColor: "#f7f8fc",
+      logging: false,
+      onclone(clonedDocument) {
+        clonedDocument.querySelector("#download-pdf").disabled = false;
+        clonedDocument.querySelector("#again").disabled = false;
+      },
+    });
+    const pdf = new window.jspdf.jsPDF({ compress: true });
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const maxSliceHeight = Math.floor(canvas.width * pageHeight / pageWidth);
+    const scale = canvas.width / body.getBoundingClientRect().width;
+    const breakPixels = breaks.map((position) => Math.round(position * scale));
+
+    for (let top = 0; top < canvas.height;) {
+      const limit = Math.min(top + maxSliceHeight, canvas.height);
+      const candidates = breakPixels.filter((position) => position > top && position <= limit);
+      const sliceEnd = limit === canvas.height || !candidates.length
+        ? limit
+        : Math.max(...candidates);
+      const slice = document.createElement("canvas");
+      slice.width = canvas.width;
+      slice.height = sliceEnd - top;
+      slice.getContext("2d", { willReadFrequently: true })
+        .drawImage(canvas, 0, top, canvas.width, slice.height, 0, 0, canvas.width, slice.height);
+      if (top > 0) pdf.addPage();
+      pdf.setFillColor(247, 248, 252);
+      pdf.rect(0, 0, pageWidth, pageHeight, "F");
+      pdf.addImage(slice, "PNG", 0, 0, pageWidth, slice.height * pageWidth / canvas.width);
+      top = sliceEnd;
+    }
+    pdf.save("calibration-lab-results.pdf");
+  } catch (error) {
+    errorMessage.textContent = "Could not download the PDF. Check your connection and try again.";
+    console.error(error);
+  } finally {
+    downloadButton.disabled = false;
+    retakeButton.disabled = false;
+    pdfExportInProgress = false;
+  }
 }
 
 function resetQuiz() {
@@ -370,6 +416,7 @@ function resetQuiz() {
   elements.bar.style.width = "0%";
   elements.submit.disabled = true;
   elements.error.textContent = "";
+  document.querySelector("#download-error").textContent = "";
   document.querySelector("#quiz").hidden = false;
   document.querySelector("#results").hidden = true;
   if (chart) {
@@ -412,6 +459,7 @@ elements.set.addEventListener("change", () => {
 });
 elements.questions.addEventListener("change", handleAnswerChange);
 elements.submit.addEventListener("click", showResults);
+document.querySelector("#download-pdf").addEventListener("click", downloadResultsPdf);
 document.querySelector("#again").addEventListener("click", resetQuiz);
 
 function unlockQuiz() {

@@ -9,8 +9,10 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?version=1.7">
+    <link rel="stylesheet" href="style.css?version=1.8">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@3.0.4/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 
 <body>
@@ -59,8 +61,13 @@
             <div class="resulthead">
                 <div><label>YOUR RESULTS</label>
                     <h2>Your confidence,<br><em>put to the test.</em></h2>
-                </div><button id="again" class="light">↻ Retake quiz</button>
+                </div>
+                <div class="result-actions">
+                    <button id="download-pdf" type="button">Download PDF</button>
+                    <button id="again" class="light" type="button">↻ Retake quiz</button>
+                </div>
             </div>
+            <p id="download-error" role="alert"></p>
             <div class="summary">
                 <article><small>OVERALL SCORE</small><strong id="score"></strong>
                     <div class="track"><i id="scorebar"></i></div>
@@ -95,15 +102,11 @@
                     </table>
                 </article>
             </div>
-            <article class="panel">
-                <h3>Answer review</h3>
-                <div id="review"></div>
-            </article>
         </section>
         <footer>Inspired by the calibration exercise in <i>The Scout Mindset</i>.</footer>
     </main>
     <script src="daily-code.js?version=1.1"></script>
-    <script src="app.js?version=1.9"></script>
+    <script src="app.js?version=2.1"></script>
 </body>
 
 </html>

@@ -10,6 +10,18 @@ function createQuiz() {
   const intervals = new Map();
   const elements = new Map();
   const document = {
+    fonts: { ready: Promise.resolve() },
+    body: {
+      getBoundingClientRect: () => ({ top: 0, width: 400 }),
+      querySelectorAll: () => [500, 1100].map((bottom) => ({
+        getBoundingClientRect: () => ({ bottom }),
+      })),
+    },
+    createElement() {
+      return {
+        getContext: () => ({ drawImage() {} }),
+      };
+    },
     querySelector(selector) {
       if (!elements.has(selector)) {
         elements.set(selector, {
@@ -37,7 +49,13 @@ function createQuiz() {
     },
     clearInterval(id) { intervals.delete(id); },
     Option: function () {},
-    Chart: function () { this.destroy = () => {}; },
+    Chart: function () {
+      this.destroy = () => {};
+      this.stop = () => {};
+      this.update = () => {};
+      this.toBase64Image = () => "chart-image";
+      this.canvas = { width: 800, height: 400 };
+    },
   });
   vm.runInContext(
     fs.readFileSync(path.join(__dirname, "..", "docs", "app.js"), "utf8"),
@@ -107,4 +125,64 @@ test("submitting stops the countdown after all questions are answered", () => {
   quiz.answer("c2", 65);
   quiz.context.showResults();
   assert.equal(quiz.intervalCount(), 0);
+});
+
+test("PDF download captures the styled page and splits it at section boundaries", async () => {
+  const quiz = createQuiz();
+  const images = [];
+  let pages = 1;
+  let filename;
+  const capture = { width: 800, height: 2400 };
+  quiz.context.window.html2canvas = async (body, options) => {
+    assert.equal(body, quiz.context.document.body);
+    assert.equal(options.scale, 2);
+    assert.equal(quiz.element("#download-pdf").disabled, true);
+    return capture;
+  };
+  quiz.context.window.jspdf = {
+    jsPDF: function () {
+      this.internal = { pageSize: { getWidth: () => 200, getHeight: () => 300 } };
+      this.addPage = () => { pages++; };
+      this.setFillColor = () => {};
+      this.rect = () => {};
+      this.addImage = (...args) => images.push(args);
+      this.save = (name) => { filename = name; };
+    },
+  };
+  quiz.answer("a1", 0);
+  quiz.answer("c1", 55);
+  quiz.advance(62000);
+  quiz.answer("a2", 1);
+  quiz.answer("c2", 65);
+  quiz.context.showResults();
+  await quiz.context.downloadResultsPdf();
+
+  assert.equal(filename, "calibration-lab-results.pdf");
+  assert.equal(pages, 3);
+  assert.deepEqual(images.map(([image]) => image.height), [1000, 1200, 200]);
+  assert.equal(quiz.element("#download-pdf").disabled, false);
+  assert.equal(quiz.element("#again").disabled, false);
+  assert.equal(quiz.element("#download-error").textContent, "");
+});
+
+test("PDF download reports when an export library is unavailable", async () => {
+  const quiz = createQuiz();
+  await quiz.context.downloadResultsPdf();
+  assert.match(quiz.element("#download-error").textContent, /Could not download/);
+  assert.equal(quiz.element("#download-pdf").disabled, false);
+});
+
+test("PDF download restores controls if rendering fails", async () => {
+  const quiz = createQuiz();
+  quiz.context.window.jspdf = { jsPDF: function () {} };
+  quiz.context.window.html2canvas = async () => { throw new Error("Capture failed"); };
+  quiz.answer("a1", 0);
+  quiz.answer("c1", 55);
+  quiz.answer("a2", 0);
+  quiz.answer("c2", 65);
+  quiz.context.showResults();
+  await quiz.context.downloadResultsPdf();
+  assert.match(quiz.element("#download-error").textContent, /Could not download/);
+  assert.equal(quiz.element("#download-pdf").disabled, false);
+  assert.equal(quiz.element("#again").disabled, false);
 });
