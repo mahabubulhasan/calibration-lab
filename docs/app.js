@@ -1,1 +1,340 @@
-const Q=[{"id": 1, "text": "The elephant is the world’s largest mammal?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Blue whales are the largest mammals."}, {"id": 2, "text": "Sea otters sometimes hold hands while they sleep?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "Sea otters may hold paws or anchor themselves in kelp."}, {"id": 3, "text": "Centipedes have more legs than any other animal?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Some millipedes have more legs than centipedes."}, {"id": 4, "text": "Mammals and dinosaurs coexisted?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "Early mammals lived alongside non-avian dinosaurs."}, {"id": 5, "text": "Bears can’t climb trees?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Many bear species can climb trees."}, {"id": 6, "text": "Camels store water in their humps?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Their humps store fat, not water."}, {"id": 7, "text": "Flamingos are pink because they eat shrimp?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "Dietary carotenoids contribute to flamingos’ pink color."}, {"id": 8, "text": "The giant panda eats mostly bamboo?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "Bamboo makes up most of a giant panda’s diet."}, {"id": 9, "text": "The platypus is the only mammal that lays eggs?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Echidnas also lay eggs."}, {"id": 10, "text": "A mule is a cross between a male donkey and a female horse?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "That is the usual parentage of a mule."}, {"id": 11, "text": "Who was born first?", "type": "pair", "options": ["Julius Caesar", "Confucius"], "correct": 1, "explanation": "Confucius (traditionally 551 BCE) predates Julius Caesar."}, {"id": 12, "text": "Who was born first?", "type": "pair", "options": ["Fidel Castro", "Mahatma Gandhi"], "correct": 1, "explanation": "Gandhi (1869) predates Castro (1926)."}, {"id": 13, "text": "Who was born first?", "type": "pair", "options": ["Nelson Mandela", "Anne Frank"], "correct": 0, "explanation": "Mandela (1918) predates Anne Frank (1929)."}, {"id": 14, "text": "Who was born first?", "type": "pair", "options": ["Cleopatra", "Muhammad"], "correct": 0, "explanation": "Cleopatra predates Muhammad."}, {"id": 15, "text": "Who was born first?", "type": "pair", "options": ["William Shakespeare", "Joan of Arc"], "correct": 1, "explanation": "Joan of Arc predates Shakespeare."}, {"id": 16, "text": "Who was born first?", "type": "pair", "options": ["George Washington", "Sun Tzu"], "correct": 1, "explanation": "Sun Tzu is traditionally dated to centuries BCE; Washington was born in 1732."}, {"id": 17, "text": "Who was born first?", "type": "pair", "options": ["Genghis Khan", "Leonardo da Vinci"], "correct": 0, "explanation": "Genghis Khan predates Leonardo da Vinci."}, {"id": 18, "text": "Who was born first?", "type": "pair", "options": ["Queen Victoria", "Karl Marx"], "correct": 1, "explanation": "Marx (1818) was born before Victoria (1819)."}, {"id": 19, "text": "Who was born first?", "type": "pair", "options": ["Saddam Hussein", "Marilyn Monroe"], "correct": 1, "explanation": "Marilyn Monroe (1926) predates Saddam Hussein (1937)."}, {"id": 20, "text": "Who was born first?", "type": "pair", "options": ["Albert Einstein", "Mao Zedong"], "correct": 0, "explanation": "Einstein (1879) predates Mao (1893)."}, {"id": 21, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Germany", "France"], "correct": 0, "explanation": "Germany had the larger population in 2019."}, {"id": 22, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Japan", "South Korea"], "correct": 0, "explanation": "Japan had the larger population in 2019."}, {"id": 23, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Brazil", "Argentina"], "correct": 0, "explanation": "Brazil had the larger population in 2019."}, {"id": 24, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Egypt", "Botswana"], "correct": 0, "explanation": "Egypt had the larger population in 2019."}, {"id": 25, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Mexico", "Guatemala"], "correct": 0, "explanation": "Mexico had the larger population in 2019."}, {"id": 26, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Panama", "Belize"], "correct": 0, "explanation": "Panama had the larger population in 2019."}, {"id": 27, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Jamaica", "Haiti"], "correct": 1, "explanation": "Haiti had the larger population in 2019."}, {"id": 28, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Greece", "Norway"], "correct": 0, "explanation": "Greece had the larger population in 2019."}, {"id": 29, "text": "Which country had more people in 2019?", "type": "pair", "options": ["China", "India"], "correct": 0, "explanation": "China had the larger population in 2019."}, {"id": 30, "text": "Which country had more people in 2019?", "type": "pair", "options": ["Iraq", "Iran"], "correct": 1, "explanation": "Iran had the larger population in 2019."}, {"id": 31, "text": "Mars has one moon, just like Earth?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Mars has two moons: Phobos and Deimos."}, {"id": 32, "text": "Scurvy is caused by a deficit of vitamin C?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "Vitamin C deficiency causes scurvy."}, {"id": 33, "text": "Brass is made from iron and copper?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Brass is primarily copper and zinc."}, {"id": 34, "text": "One tablespoon of oil has more calories than one tablespoon of butter?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "A tablespoon of most oils has slightly more calories than butter."}, {"id": 35, "text": "Helium is the lightest element?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Hydrogen is the lightest element."}, {"id": 36, "text": "The common cold is caused by bacteria?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "The common cold is caused by viruses."}, {"id": 37, "text": "The deepest place on Earth is in the Pacific Ocean?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "The Challenger Deep is in the Pacific Ocean."}, {"id": 38, "text": "Seasons are caused by the earth orbiting the sun in an elliptical path?", "type": "tf", "options": ["False", "True"], "correct": 0, "explanation": "Seasons are primarily caused by Earth's axial tilt."}, {"id": 39, "text": "Jupiter is the largest planet in our solar system?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "Jupiter is the largest planet."}, {"id": 40, "text": "The atoms in a solid are more densely packed than the atoms in a gas?", "type": "tf", "options": ["False", "True"], "correct": 1, "explanation": "Particles are much more closely packed in ordinary solids than gases."}],levels=[55,65,75,85,95],answers={};const sections=[["Animal facts",1,10],["Who was born first?",11,20],["Which country had more people in 2019?",21,30],["Science facts",31,40]];const root=document.querySelector("#questions");function render(){root.innerHTML=sections.map(([title,start,end],n)=>`<section class="round"><h2>Round ${n+1} · ${title}</h2><p>${["True or false?","Choose the earlier-born person.","Choose the country with the larger population.","True or false?"][n]}</p>${Q.filter(q=>q.id>=start&&q.id<=end).map(q=>`<div class="q" id="q${q.id}"><div class="qtext">${q.id}. ${q.text}</div><div class="controls"><div class="opts">${q.options.map((v,i)=>`<label class="choice"><input type="radio" name="a${q.id}" value="${i}"><span>${v}</span></label>`).join("")}</div><span class="sure">SURE?</span><div class="opts confidence">${levels.map(v=>`<label class="choice"><input type="radio" name="c${q.id}" value="${v}"><span>${v}%</span></label>`).join("")}</div></div></div>`).join("")}</section>`).join("");root.addEventListener("change",e=>{if(e.target.type!=="radio")return;let id=+e.target.name.slice(1),kind=e.target.name[0];(answers[id]??={})[kind]=+e.target.value;let count=Q.filter(q=>answers[q.id]?.a!==undefined&&answers[q.id]?.c!==undefined).length;document.querySelector("#progress").textContent=`${count} of 40 answered`;document.querySelector("#bar").style.width=count/40*100+"%";document.querySelector("#submit").disabled=count!==40})}document.querySelector("#submit").onclick=()=>{let missing=Q.find(q=>!answers[q.id]||answers[q.id].a===undefined||answers[q.id].c===undefined);if(missing){document.querySelector("#error").textContent=`Complete question ${missing.id} first.`;document.querySelector("#q"+missing.id).scrollIntoView({behavior:"smooth"});return}let total=0,stats=levels.map(level=>({level,n:0,correct:0}));let review="";Q.forEach(q=>{let a=answers[q.id],ok=a.a===q.correct;if(ok)total++;let s=stats.find(x=>x.level===a.c);s.n++;if(ok)s.correct++;review+=`<div class="reviewitem"><b class="${ok?"ok":"bad"}">${ok?"✓ Correct":"× Incorrect"} · ${q.id}. ${q.text}</b>Your answer: ${q.options[a.a]} · Correct: ${q.options[q.correct]} · ${a.c}% sure<br>${q.explanation}</div>`});stats.forEach(s=>s.acc=s.n?s.correct/s.n*100:null);document.querySelector("#score").textContent=`${total}/40 · ${Math.round(total/40*100)}%`;document.querySelector("#scorebar").style.width=total/40*100+"%";document.querySelector("#scorefoot").textContent=`${total} correct · ${40-total} incorrect`;let filled=stats.filter(s=>s.n);let best=filled.reduce((a,b)=>Math.abs(a.acc-a.level)<Math.abs(b.acc-b.level)?a:b);document.querySelector("#best").textContent=best.level+"%";document.querySelector("#bestnote").textContent=`${best.acc.toFixed(1)}% actual accuracy`;document.querySelector("#table").innerHTML=stats.map(s=>`<tr><td>${s.level}%</td><td>${s.n?s.correct:"—"}</td><td>${s.n||"—"}</td><td>${s.acc===null?"—":s.acc.toFixed(1)+"%"}</td></tr>`).join("");document.querySelector("#review").innerHTML=review;document.querySelector("#quiz").hidden=true;document.querySelector("#results").hidden=false;new Chart(document.querySelector("#chart"),{type:"line",data:{labels:filled.map(s=>s.level+"%"),datasets:[{label:"Actual accuracy",data:filled.map(s=>s.acc),borderColor:"#6558d3",backgroundColor:"#6558d3",borderWidth:3,tension:.15},{label:"Perfect calibration",data:filled.map(s=>s.level),borderColor:"#aab0bf",borderDash:[6,6],pointRadius:0}]},options:{responsive:true,scales:{y:{min:0,max:100,ticks:{callback:v=>v+"%"}},x:{title:{display:true,text:"Stated confidence"}}}}});window.scrollTo({top:0,behavior:"smooth"})};document.querySelector("#again").onclick=()=>location.reload();render();
+const CONFIDENCE_LEVELS = [55, 65, 75, 85, 95];
+
+const ROUNDS = [
+  {
+    title: "Animal facts",
+    start: 1,
+    end: 10,
+    prompt: "True or false?",
+  },
+  {
+    title: "Who was born first?",
+    start: 11,
+    end: 20,
+    prompt: "Choose the earlier-born person.",
+  },
+  {
+    title: "Which country had more people in 2019?",
+    start: 21,
+    end: 30,
+    prompt: "Choose the country with the larger population.",
+  },
+  {
+    title: "Science facts",
+    start: 31,
+    end: 40,
+    prompt: "True or false?",
+  },
+];
+
+const answers = {};
+let questions = [];
+
+const elements = {
+  questions: document.querySelector("#questions"),
+  progress: document.querySelector("#progress"),
+  bar: document.querySelector("#bar"),
+  submit: document.querySelector("#submit"),
+  error: document.querySelector("#error"),
+};
+
+function getQuestionsForRound(round) {
+  return questions.filter(
+    (question) => question.id >= round.start && question.id <= round.end,
+  );
+}
+
+function renderOptions(question) {
+  return question.options
+    .map(
+      (option, index) => `
+        <label class="choice">
+          <input type="radio" name="a${question.id}" value="${index}">
+          <span>${option}</span>
+        </label>
+      `,
+    )
+    .join("");
+}
+
+function renderConfidenceOptions(question) {
+  return CONFIDENCE_LEVELS
+    .map(
+      (level) => `
+        <label class="choice">
+          <input type="radio" name="c${question.id}" value="${level}">
+          <span>${level}%</span>
+        </label>
+      `,
+    )
+    .join("");
+}
+
+function renderQuestion(question) {
+  return `
+    <div class="q" id="q${question.id}">
+      <div class="qtext">${question.id}. ${question.text}</div>
+      <div class="controls">
+        <div class="opts">${renderOptions(question)}</div>
+        <span class="sure">SURE?</span>
+        <div class="opts confidence">${renderConfidenceOptions(question)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderQuiz() {
+  elements.questions.innerHTML = ROUNDS
+    .map(
+      (round, index) => `
+        <section class="round">
+          <h2>Round ${index + 1} · ${round.title}</h2>
+          <p>${round.prompt}</p>
+          ${getQuestionsForRound(round).map(renderQuestion).join("")}
+        </section>
+      `,
+    )
+    .join("");
+}
+
+function countAnsweredQuestions() {
+  return questions.filter(
+    (question) =>
+      answers[question.id]?.a !== undefined &&
+      answers[question.id]?.c !== undefined,
+  ).length;
+}
+
+function handleAnswerChange(event) {
+  if (event.target.type !== "radio") return;
+
+  const questionId = Number(event.target.name.slice(1));
+  const answerType = event.target.name[0];
+  (answers[questionId] ??= {})[answerType] = Number(event.target.value);
+
+  const answeredCount = countAnsweredQuestions();
+  elements.progress.textContent = `${answeredCount} of ${questions.length} answered`;
+  elements.bar.style.width = `${(answeredCount / questions.length) * 100}%`;
+  elements.submit.disabled = answeredCount !== questions.length;
+}
+
+function findMissingAnswer() {
+  return questions.find(
+    (question) =>
+      !answers[question.id] ||
+      answers[question.id].a === undefined ||
+      answers[question.id].c === undefined,
+  );
+}
+
+function calculateStats() {
+  const stats = CONFIDENCE_LEVELS.map((level) => ({
+    level,
+    n: 0,
+    correct: 0,
+  }));
+  let totalCorrect = 0;
+
+  questions.forEach((question) => {
+    const answer = answers[question.id];
+    const isCorrect = answer.a === question.correct;
+    if (isCorrect) totalCorrect++;
+
+    const stat = stats.find((item) => item.level === answer.c);
+    stat.n++;
+    if (isCorrect) stat.correct++;
+  });
+
+  stats.forEach((stat) => {
+    stat.acc = stat.n ? (stat.correct / stat.n) * 100 : null;
+  });
+
+  return { stats, totalCorrect };
+}
+
+function renderReview() {
+  return questions
+    .map((question) => {
+      const answer = answers[question.id];
+      const isCorrect = answer.a === question.correct;
+      const status = isCorrect ? "✓ Correct" : "× Incorrect";
+      const statusClass = isCorrect ? "ok" : "bad";
+
+      return `
+        <div class="reviewitem">
+          <b class="${statusClass}">${status} · ${question.id}. ${question.text}</b>
+          Your answer: ${question.options[answer.a]}
+          · Correct: ${question.options[question.correct]}
+          · ${answer.c}% sure<br>${question.explanation}
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderConfidenceTable(stats) {
+  return stats
+    .map(
+      (stat) => `
+        <tr>
+          <td>${stat.level}%</td>
+          <td>${stat.n ? stat.correct : "—"}</td>
+          <td>${stat.n || "—"}</td>
+          <td>${stat.acc === null ? "—" : stat.acc.toFixed(1) + "%"}</td>
+        </tr>
+      `,
+    )
+    .join("");
+}
+
+function findBestCalibration(stats) {
+  const filledStats = stats.filter((stat) => stat.n);
+  return filledStats.reduce((best, stat) =>
+    Math.abs(best.acc - best.level) < Math.abs(stat.acc - stat.level)
+      ? best
+      : stat,
+  );
+}
+
+function getCalibrationStatus(stat) {
+  if (stat.n < 5) {
+    return { label: "Insufficient data", className: "insufficient" };
+  }
+
+  const difference = stat.acc - stat.level;
+
+  if (Math.abs(difference) <= 2.5) {
+    return { label: "Well calibrated", className: "calibrated" };
+  }
+  if (difference > 0) {
+    return {
+      label: difference > 15
+        ? "Underconfident"
+        : "Slightly underconfident",
+      className: "underconfident",
+    };
+  }
+  return {
+    label: Math.abs(difference) > 15
+      ? "Overconfident"
+      : "Slightly overconfident",
+    className: "overconfident",
+  };
+}
+
+function renderCalibrationSummary(stats) {
+  document.querySelector("#calibration-summary").innerHTML = stats
+    .map((stat) => {
+      const status = getCalibrationStatus(stat);
+      const accuracy = stat.acc === null ? 0 : stat.acc;
+      const accuracyLabel = stat.acc === null ? "—" : `${stat.acc.toFixed(1)}%`;
+
+      return `
+        <div class="calibration-row">
+          <div class="calibration-row-header">
+            <strong>${stat.level}% confidence</strong>
+            <span class="${status.className}">${status.label}</span>
+          </div>
+          <div class="calibration-track">
+            <span
+              class="calibration-fill ${status.className}"
+              style="width: ${accuracy}%"
+            ></span>
+            <span class="calibration-value">${accuracyLabel}</span>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function renderCalibrationChart(stats) {
+  const filledStats = stats.filter((stat) => stat.n);
+
+  new Chart(document.querySelector("#chart"), {
+    type: "line",
+    data: {
+      labels: filledStats.map((stat) => stat.level + "%"),
+      datasets: [
+        {
+          label: "Actual accuracy",
+          data: filledStats.map((stat) => stat.acc),
+          borderColor: "#6558d3",
+          backgroundColor: "#6558d3",
+          borderWidth: 3,
+          tension: 0.15,
+        },
+        {
+          label: "Perfect calibration",
+          data: filledStats.map((stat) => stat.level),
+          borderColor: "#aab0bf",
+          borderDash: [6, 6],
+          pointRadius: 0,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { min: 0, max: 100, ticks: { callback: (value) => value + "%" } },
+        x: { title: { display: true, text: "Stated confidence" } },
+      },
+    },
+  });
+}
+
+function showResults() {
+  const missingAnswer = findMissingAnswer();
+  if (missingAnswer) {
+    elements.error.textContent = `Complete question ${missingAnswer.id} first.`;
+    document
+      .querySelector(`#q${missingAnswer.id}`)
+      .scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  const { stats, totalCorrect } = calculateStats();
+  const totalQuestions = questions.length;
+  const incorrectCount = totalQuestions - totalCorrect;
+  const best = findBestCalibration(stats);
+
+  document.querySelector("#score").textContent =
+    `${totalCorrect}/${totalQuestions} · ${Math.round((totalCorrect / totalQuestions) * 100)}%`;
+  document.querySelector("#scorebar").style.width =
+    `${(totalCorrect / totalQuestions) * 100}%`;
+  document.querySelector("#scorefoot").textContent =
+    `${totalCorrect} correct · ${incorrectCount} incorrect`;
+  document.querySelector("#best").textContent = `${best.level}%`;
+  document.querySelector("#bestnote").textContent =
+    `${best.acc.toFixed(1)}% actual accuracy`;
+  document.querySelector("#table").innerHTML = renderConfidenceTable(stats);
+  document.querySelector("#review").innerHTML = renderReview();
+  renderCalibrationSummary(stats);
+
+  document.querySelector("#quiz").hidden = true;
+  document.querySelector("#results").hidden = false;
+
+  renderCalibrationChart(stats);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function initializeQuiz() {
+  try {
+    const response = await fetch("questions.json");
+    if (!response.ok) {
+      throw new Error(`Could not load questions (${response.status})`);
+    }
+
+    questions = await response.json();
+    renderQuiz();
+    elements.questions.addEventListener("change", handleAnswerChange);
+    elements.submit.addEventListener("click", showResults);
+  } catch (error) {
+    elements.error.textContent =
+      "Could not load the quiz questions. Serve this folder over a local web server.";
+    console.error(error);
+  }
+}
+
+document.querySelector("#again").addEventListener("click", () => location.reload());
+initializeQuiz();

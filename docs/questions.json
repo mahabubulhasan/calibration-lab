@@ -1,0 +1,442 @@
+[
+  {
+    "id": 1,
+    "text": "The elephant is the world’s largest mammal?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Blue whales are the largest mammals."
+  },
+  {
+    "id": 2,
+    "text": "Sea otters sometimes hold hands while they sleep?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "Sea otters may hold paws or anchor themselves in kelp."
+  },
+  {
+    "id": 3,
+    "text": "Centipedes have more legs than any other animal?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Some millipedes have more legs than centipedes."
+  },
+  {
+    "id": 4,
+    "text": "Mammals and dinosaurs coexisted?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "Early mammals lived alongside non-avian dinosaurs."
+  },
+  {
+    "id": 5,
+    "text": "Bears can’t climb trees?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Many bear species can climb trees."
+  },
+  {
+    "id": 6,
+    "text": "Camels store water in their humps?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Their humps store fat, not water."
+  },
+  {
+    "id": 7,
+    "text": "Flamingos are pink because they eat shrimp?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "Dietary carotenoids contribute to flamingos’ pink color."
+  },
+  {
+    "id": 8,
+    "text": "The giant panda eats mostly bamboo?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "Bamboo makes up most of a giant panda’s diet."
+  },
+  {
+    "id": 9,
+    "text": "The platypus is the only mammal that lays eggs?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Echidnas also lay eggs."
+  },
+  {
+    "id": 10,
+    "text": "A mule is a cross between a male donkey and a female horse?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "That is the usual parentage of a mule."
+  },
+  {
+    "id": 11,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "Julius Caesar",
+      "Confucius"
+    ],
+    "correct": 1,
+    "explanation": "Confucius (traditionally 551 BCE) predates Julius Caesar."
+  },
+  {
+    "id": 12,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "Fidel Castro",
+      "Mahatma Gandhi"
+    ],
+    "correct": 1,
+    "explanation": "Gandhi (1869) predates Castro (1926)."
+  },
+  {
+    "id": 13,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "Nelson Mandela",
+      "Anne Frank"
+    ],
+    "correct": 0,
+    "explanation": "Mandela (1918) predates Anne Frank (1929)."
+  },
+  {
+    "id": 14,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "Cleopatra",
+      "Muhammad"
+    ],
+    "correct": 0,
+    "explanation": "Cleopatra predates Muhammad."
+  },
+  {
+    "id": 15,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "William Shakespeare",
+      "Joan of Arc"
+    ],
+    "correct": 1,
+    "explanation": "Joan of Arc predates Shakespeare."
+  },
+  {
+    "id": 16,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "George Washington",
+      "Sun Tzu"
+    ],
+    "correct": 1,
+    "explanation": "Sun Tzu is traditionally dated to centuries BCE; Washington was born in 1732."
+  },
+  {
+    "id": 17,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "Genghis Khan",
+      "Leonardo da Vinci"
+    ],
+    "correct": 0,
+    "explanation": "Genghis Khan predates Leonardo da Vinci."
+  },
+  {
+    "id": 18,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "Queen Victoria",
+      "Karl Marx"
+    ],
+    "correct": 1,
+    "explanation": "Marx (1818) was born before Victoria (1819)."
+  },
+  {
+    "id": 19,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "Saddam Hussein",
+      "Marilyn Monroe"
+    ],
+    "correct": 1,
+    "explanation": "Marilyn Monroe (1926) predates Saddam Hussein (1937)."
+  },
+  {
+    "id": 20,
+    "text": "Who was born first?",
+    "type": "pair",
+    "options": [
+      "Albert Einstein",
+      "Mao Zedong"
+    ],
+    "correct": 0,
+    "explanation": "Einstein (1879) predates Mao (1893)."
+  },
+  {
+    "id": 21,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Germany",
+      "France"
+    ],
+    "correct": 0,
+    "explanation": "Germany had the larger population in 2019."
+  },
+  {
+    "id": 22,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Japan",
+      "South Korea"
+    ],
+    "correct": 0,
+    "explanation": "Japan had the larger population in 2019."
+  },
+  {
+    "id": 23,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Brazil",
+      "Argentina"
+    ],
+    "correct": 0,
+    "explanation": "Brazil had the larger population in 2019."
+  },
+  {
+    "id": 24,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Egypt",
+      "Botswana"
+    ],
+    "correct": 0,
+    "explanation": "Egypt had the larger population in 2019."
+  },
+  {
+    "id": 25,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Mexico",
+      "Guatemala"
+    ],
+    "correct": 0,
+    "explanation": "Mexico had the larger population in 2019."
+  },
+  {
+    "id": 26,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Panama",
+      "Belize"
+    ],
+    "correct": 0,
+    "explanation": "Panama had the larger population in 2019."
+  },
+  {
+    "id": 27,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Jamaica",
+      "Haiti"
+    ],
+    "correct": 1,
+    "explanation": "Haiti had the larger population in 2019."
+  },
+  {
+    "id": 28,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Greece",
+      "Norway"
+    ],
+    "correct": 0,
+    "explanation": "Greece had the larger population in 2019."
+  },
+  {
+    "id": 29,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "China",
+      "India"
+    ],
+    "correct": 0,
+    "explanation": "China had the larger population in 2019."
+  },
+  {
+    "id": 30,
+    "text": "Which country had more people in 2019?",
+    "type": "pair",
+    "options": [
+      "Iraq",
+      "Iran"
+    ],
+    "correct": 1,
+    "explanation": "Iran had the larger population in 2019."
+  },
+  {
+    "id": 31,
+    "text": "Mars has one moon, just like Earth?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Mars has two moons: Phobos and Deimos."
+  },
+  {
+    "id": 32,
+    "text": "Scurvy is caused by a deficit of vitamin C?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "Vitamin C deficiency causes scurvy."
+  },
+  {
+    "id": 33,
+    "text": "Brass is made from iron and copper?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Brass is primarily copper and zinc."
+  },
+  {
+    "id": 34,
+    "text": "One tablespoon of oil has more calories than one tablespoon of butter?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "A tablespoon of most oils has slightly more calories than butter."
+  },
+  {
+    "id": 35,
+    "text": "Helium is the lightest element?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Hydrogen is the lightest element."
+  },
+  {
+    "id": 36,
+    "text": "The common cold is caused by bacteria?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "The common cold is caused by viruses."
+  },
+  {
+    "id": 37,
+    "text": "The deepest place on Earth is in the Pacific Ocean?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "The Challenger Deep is in the Pacific Ocean."
+  },
+  {
+    "id": 38,
+    "text": "Seasons are caused by the earth orbiting the sun in an elliptical path?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 0,
+    "explanation": "Seasons are primarily caused by Earth's axial tilt."
+  },
+  {
+    "id": 39,
+    "text": "Jupiter is the largest planet in our solar system?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "Jupiter is the largest planet."
+  },
+  {
+    "id": 40,
+    "text": "The atoms in a solid are more densely packed than the atoms in a gas?",
+    "type": "tf",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correct": 1,
+    "explanation": "Particles are much more closely packed in ordinary solids than gases."
+  }
+]
