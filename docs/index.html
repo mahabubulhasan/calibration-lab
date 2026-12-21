@@ -1,1 +1,75 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calibration Lab</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body><header><b>◎ calibration<span>lab</span></b><small>A Scout Mindset exercise</small></header><main><section class="hero"><label>THINK CLEARLY. MEASURE HONESTLY.</label><h1>How well do you know<br><em>what you know?</em></h1><p>Answer 40 questions, rate your confidence, then see how closely your certainty matches reality.</p></section><section id="quiz"><div class="progress"><span id="progress">0 of 40 answered</span><div><i id="bar"></i></div></div><div id="questions"></div><button id="submit" disabled>Submit answers →</button><p id="error"></p></section><section id="results" hidden><div class="resulthead"><div><label>YOUR RESULTS</label><h2>Your confidence,<br><em>put to the test.</em></h2></div><button id="again" class="light">↻ Retake quiz</button></div><div class="summary"><article><small>OVERALL SCORE</small><strong id="score"></strong><div class="track"><i id="scorebar"></i></div><p id="scorefoot"></p></article><article><small>BEST CALIBRATED LEVEL</small><strong id="best"></strong><p id="bestnote"></p></article></div><div class="columns"><article class="panel"><h3>Confidence vs. accuracy</h3><canvas id="chart"></canvas><p class="muted">Closer to the diagonal means better calibration.</p></article><article class="panel"><h3>By confidence level</h3><table><thead><tr><th>Confidence</th><th>Correct</th><th>Asked</th><th>Accuracy</th></tr></thead><tbody id="table"></tbody></table></article></div><article class="panel"><h3>Answer review</h3><div id="review"></div></article></section><footer>Inspired by the calibration exercise in <i>The Scout Mindset</i>.</footer></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Calibration Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?version=1.1">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header><b>◎ calibration<span>lab</span></b><small>A Scout Mindset exercise</small></header>
+    <main>
+        <section class="hero"><label>THINK CLEARLY. MEASURE HONESTLY.</label>
+            <h1>How well do you know<br><em>what you know?</em></h1>
+            <p>Answer 40 questions, rate your confidence, then see how closely your certainty matches reality.</p>
+        </section>
+        <section id="quiz">
+            <div class="progress"><span id="progress">0 of 40 answered</span>
+                <div><i id="bar"></i></div>
+            </div>
+            <div id="questions"></div><button id="submit" disabled>Submit answers →</button>
+            <p id="error"></p>
+        </section>
+        <section id="results" hidden>
+            <div class="resulthead">
+                <div><label>YOUR RESULTS</label>
+                    <h2>Your confidence,<br><em>put to the test.</em></h2>
+                </div><button id="again" class="light">↻ Retake quiz</button>
+            </div>
+            <div class="summary">
+                <article><small>OVERALL SCORE</small><strong id="score"></strong>
+                    <div class="track"><i id="scorebar"></i></div>
+                    <p id="scorefoot"></p>
+                </article>
+                <article><small>BEST CALIBRATED LEVEL</small><strong id="best"></strong>
+                    <p id="bestnote"></p>
+                </article>
+            </div>
+            <div class="columns">
+                <article class="panel">
+                    <h3>Confidence vs. accuracy</h3><canvas id="chart"></canvas>
+                    <p class="muted">Closer to the diagonal means better calibration.</p>
+                </article>
+                <article class="panel">
+                    <h3>By confidence level</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Confidence</th>
+                                <th>Correct</th>
+                                <th>Asked</th>
+                                <th>Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table"></tbody>
+                    </table>
+                </article>
+            </div>
+            <article class="panel">
+                <h3>Answer review</h3>
+                <div id="review"></div>
+            </article>
+        </section>
+        <footer>Inspired by the calibration exercise in <i>The Scout Mindset</i>.</footer>
+    </main>
+    <script src="app.js?version=1.1"></script>
+</body>
+
+</html>
