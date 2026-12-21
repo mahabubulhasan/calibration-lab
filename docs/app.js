@@ -1,5 +1,6 @@
 const CONFIDENCE_LEVELS = [55, 65, 75, 85, 95];
 const ACCESS_SESSION_KEY = "calibration-lab-access";
+const QUIZ_DURATION_MS = 20 * 60 * 1000;
 
 const QUESTION_SETS = {
   general: {
@@ -28,15 +29,48 @@ const answers = {};
 let questions = [];
 let selectedSet = "general";
 let chart;
+let timerDeadline;
+let timerInterval;
+let completionTimeMs;
 
 const elements = {
   set: document.querySelector("#question-set"),
   questions: document.querySelector("#questions"),
   progress: document.querySelector("#progress"),
   bar: document.querySelector("#bar"),
+  timer: document.querySelector("#timer"),
+  timerStatus: document.querySelector("#timer-status"),
   submit: document.querySelector("#submit"),
   error: document.querySelector("#error"),
 };
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = undefined;
+}
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  return `${String(minutes).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function updateTimer() {
+  const remaining = Math.max(0, Math.ceil((timerDeadline - Date.now()) / 1000));
+  elements.timer.textContent = formatTime(remaining);
+
+  if (remaining === 0) {
+    stopTimer();
+    elements.timerStatus.textContent = "Time is up. You can continue answering.";
+  }
+}
+
+function startTimer() {
+  if (timerDeadline !== undefined) return;
+  timerDeadline = Date.now() + QUIZ_DURATION_MS;
+  elements.timerStatus.textContent = "";
+  updateTimer();
+  timerInterval = setInterval(updateTimer, 1000);
+}
 
 function getQuestionsForRound(round) {
   return questions.filter(
@@ -108,11 +142,15 @@ function countAnsweredQuestions() {
 function handleAnswerChange(event) {
   if (event.target.type !== "radio") return;
 
+  startTimer();
   const questionId = Number(event.target.name.slice(1));
   const answerType = event.target.name[0];
   (answers[questionId] ??= {})[answerType] = Number(event.target.value);
 
   const answeredCount = countAnsweredQuestions();
+  if (answeredCount === questions.length && completionTimeMs === undefined) {
+    completionTimeMs = Math.max(0, Date.now() - (timerDeadline - QUIZ_DURATION_MS));
+  }
   elements.progress.textContent = `${answeredCount} of ${questions.length} answered`;
   elements.bar.style.width = `${(answeredCount / questions.length) * 100}%`;
   elements.submit.disabled = answeredCount !== questions.length;
@@ -293,6 +331,7 @@ function showResults() {
     return;
   }
 
+  stopTimer();
   const { stats, totalCorrect } = calculateStats();
   const totalQuestions = questions.length;
   const incorrectCount = totalQuestions - totalCorrect;
@@ -304,6 +343,8 @@ function showResults() {
     `${(totalCorrect / totalQuestions) * 100}%`;
   document.querySelector("#scorefoot").textContent =
     `${totalCorrect} correct · ${incorrectCount} incorrect`;
+  document.querySelector("#time-taken").textContent =
+    `Time taken: ${formatTime(Math.floor(completionTimeMs / 1000))}`;
   document.querySelector("#best").textContent = `${best.level}%`;
   document.querySelector("#bestnote").textContent =
     `${best.acc.toFixed(1)}% actual accuracy`;
@@ -319,6 +360,11 @@ function showResults() {
 }
 
 function resetQuiz() {
+  stopTimer();
+  timerDeadline = undefined;
+  completionTimeMs = undefined;
+  elements.timer.textContent = "20:00";
+  elements.timerStatus.textContent = "Starts with your first selection.";
   Object.keys(answers).forEach((id) => delete answers[id]);
   elements.progress.textContent = `0 of ${questions.length} answered`;
   elements.bar.style.width = "0%";

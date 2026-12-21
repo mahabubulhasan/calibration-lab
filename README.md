@@ -13,8 +13,9 @@ This is a convenience gate, not security: the code calculation and question file
 - Four rounds, 40 questions, True/False and two-choice answers
 - Select between general knowledge and AI, machine learning, agents, and agent security
 - Confidence levels 55%, 65%, 75%, 85%, 95%
+- A 20-minute countdown starts with the first answer or confidence selection. At zero, you can continue answering; retaking or switching sets resets it. Refreshing the page resets the quiz.
 - Progress tracking and completion validation
-- Score, confidence-level accuracy table, calibration chart, answer explanations
+- Score, time taken to complete all questions, confidence-level accuracy table, calibration chart, answer explanations
 
 ## Customization
 Edit the answer key and question wording in `docs/questions.json` or `docs/questions-ai.json`. The `correct` field is the zero-based index of the correct option. To add another set, create a JSON file using the same format and add its label, file name, and round ranges to `QUESTION_SETS` in `docs/app.js`. Each question ID must be unique within its set and included in exactly one round.

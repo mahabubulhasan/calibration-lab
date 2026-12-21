@@ -9,7 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?version=1.6">
+    <link rel="stylesheet" href="style.css?version=1.7">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -44,6 +44,11 @@
                 <label for="question-set">Question set</label>
                 <select id="question-set"></select>
             </div>
+            <div class="timer-panel">
+                <span>Time remaining</span>
+                <strong id="timer" role="timer" aria-label="Time remaining">20:00</strong>
+                <span id="timer-status" role="status">Starts with your first selection.</span>
+            </div>
             <div class="progress"><span id="progress">0 of 40 answered</span>
                 <div><i id="bar"></i></div>
             </div>
@@ -60,6 +65,7 @@
                 <article><small>OVERALL SCORE</small><strong id="score"></strong>
                     <div class="track"><i id="scorebar"></i></div>
                     <p id="scorefoot"></p>
+                    <p id="time-taken"></p>
                 </article>
                 <article><small>BEST CALIBRATED LEVEL</small><strong id="best"></strong>
                     <p id="bestnote"></p>
@@ -97,7 +103,7 @@
         <footer>Inspired by the calibration exercise in <i>The Scout Mindset</i>.</footer>
     </main>
     <script src="daily-code.js?version=1.1"></script>
-    <script src="app.js?version=1.8"></script>
+    <script src="app.js?version=1.9"></script>
 </body>
 
 </html>
