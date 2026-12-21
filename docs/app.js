@@ -370,6 +370,7 @@ document.querySelector("#again").addEventListener("click", resetQuiz);
 
 function unlockQuiz() {
   document.querySelector("#access-gate").hidden = true;
+  document.querySelector("#quiz-description").hidden = false;
   document.querySelector("#quiz").hidden = false;
   loadQuestionSet(selectedSet);
 }
