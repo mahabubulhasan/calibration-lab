@@ -1,36 +1,35 @@
 const CONFIDENCE_LEVELS = [55, 65, 75, 85, 95];
 
-const ROUNDS = [
-  {
-    title: "Animal facts",
-    start: 1,
-    end: 10,
-    prompt: "True or false?",
+const QUESTION_SETS = {
+  general: {
+    label: "General knowledge",
+    file: "questions.json",
+    rounds: [
+      { title: "Animal facts", start: 1, end: 10, prompt: "True or false?" },
+      { title: "Who was born first?", start: 11, end: 20, prompt: "Choose the earlier-born person." },
+      { title: "Which country had more people in 2019?", start: 21, end: 30, prompt: "Choose the country with the larger population." },
+      { title: "Science facts", start: 31, end: 40, prompt: "True or false?" },
+    ],
   },
-  {
-    title: "Who was born first?",
-    start: 11,
-    end: 20,
-    prompt: "Choose the earlier-born person.",
+  ai: {
+    label: "AI, machine learning and agents",
+    file: "questions-ai.json",
+    rounds: [
+      { title: "Artificial intelligence", start: 1, end: 10, prompt: "True or false?" },
+      { title: "Machine learning", start: 11, end: 20, prompt: "True or false?" },
+      { title: "AI agents", start: 21, end: 30, prompt: "True or false?" },
+      { title: "Agent security", start: 31, end: 40, prompt: "True or false?" },
+    ],
   },
-  {
-    title: "Which country had more people in 2019?",
-    start: 21,
-    end: 30,
-    prompt: "Choose the country with the larger population.",
-  },
-  {
-    title: "Science facts",
-    start: 31,
-    end: 40,
-    prompt: "True or false?",
-  },
-];
+};
 
 const answers = {};
 let questions = [];
+let selectedSet = "general";
+let chart;
 
 const elements = {
+  set: document.querySelector("#question-set"),
   questions: document.querySelector("#questions"),
   progress: document.querySelector("#progress"),
   bar: document.querySelector("#bar"),
@@ -84,7 +83,7 @@ function renderQuestion(question) {
 }
 
 function renderQuiz() {
-  elements.questions.innerHTML = ROUNDS
+  elements.questions.innerHTML = QUESTION_SETS[selectedSet].rounds
     .map(
       (round, index) => `
         <section class="round">
@@ -251,7 +250,7 @@ function renderCalibrationSummary(stats) {
 function renderCalibrationChart(stats) {
   const filledStats = stats.filter((stat) => stat.n);
 
-  new Chart(document.querySelector("#chart"), {
+  chart = new Chart(document.querySelector("#chart"), {
     type: "line",
     data: {
       labels: filledStats.map((stat) => stat.level + "%"),
@@ -318,23 +317,53 @@ function showResults() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-async function initializeQuiz() {
+function resetQuiz() {
+  Object.keys(answers).forEach((id) => delete answers[id]);
+  elements.progress.textContent = `0 of ${questions.length} answered`;
+  elements.bar.style.width = "0%";
+  elements.submit.disabled = true;
+  elements.error.textContent = "";
+  document.querySelector("#quiz").hidden = false;
+  document.querySelector("#results").hidden = true;
+  if (chart) {
+    chart.destroy();
+    chart = undefined;
+  }
+  renderQuiz();
+}
+
+async function loadQuestionSet(setId) {
+  const set = QUESTION_SETS[setId];
+  elements.set.disabled = true;
   try {
-    const response = await fetch("questions.json");
+    const response = await fetch(set.file);
     if (!response.ok) {
-      throw new Error(`Could not load questions (${response.status})`);
+      throw new Error(`Could not load ${set.file} (${response.status})`);
     }
 
     questions = await response.json();
-    renderQuiz();
-    elements.questions.addEventListener("change", handleAnswerChange);
-    elements.submit.addEventListener("click", showResults);
+    selectedSet = setId;
+    resetQuiz();
   } catch (error) {
-    elements.error.textContent =
-      "Could not load the quiz questions. Serve this folder over a local web server.";
+    elements.set.value = selectedSet;
+    elements.error.textContent = `Could not load ${set.file}. Serve this folder over a local web server and try again.`;
     console.error(error);
+  } finally {
+    elements.set.disabled = false;
   }
 }
 
-document.querySelector("#again").addEventListener("click", () => location.reload());
-initializeQuiz();
+Object.entries(QUESTION_SETS).forEach(([id, set]) => {
+  elements.set.add(new Option(set.label, id));
+});
+elements.set.addEventListener("change", () => {
+  if (Object.keys(answers).length && !confirm("Switching question sets will discard your answers. Continue?")) {
+    elements.set.value = selectedSet;
+    return;
+  }
+  loadQuestionSet(elements.set.value);
+});
+elements.questions.addEventListener("change", handleAnswerChange);
+elements.submit.addEventListener("click", showResults);
+document.querySelector("#again").addEventListener("click", resetQuiz);
+loadQuestionSet(selectedSet);

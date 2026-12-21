@@ -7,11 +7,12 @@ Serve the `docs` folder with any static web server, for example `python -m http.
 
 ## Included
 - Four rounds, 40 questions, True/False and two-choice answers
+- Select between general knowledge and AI, machine learning, agents, and agent security
 - Confidence levels 55%, 65%, 75%, 85%, 95%
 - Progress tracking and completion validation
 - Score, confidence-level accuracy table, calibration chart, answer explanations
 
 ## Customization
-Edit the answer key and question wording in `docs/questions.json`. The `correct` field is the zero-based index of the correct option.
+Edit the answer key and question wording in `docs/questions.json` or `docs/questions-ai.json`. The `correct` field is the zero-based index of the correct option. To add another set, create a JSON file using the same format and add its label, file name, and round ranges to `QUESTION_SETS` in `docs/app.js`. Each question ID must be unique within its set and included in exactly one round.
 
 Answer-key notes: conventional/traditional dating is used for Sun Tzu; flamingo coloration is treated as true in the simplified dietary-carotenoid sense; population comparisons refer to 2019.
