@@ -368,16 +368,6 @@ elements.questions.addEventListener("change", handleAnswerChange);
 elements.submit.addEventListener("click", showResults);
 document.querySelector("#again").addEventListener("click", resetQuiz);
 
-function getDailyCode(date) {
-  const dateParts = [
-    date.getFullYear() % 100,
-    date.getMonth() + 1,
-    date.getDate(),
-  ];
-  const dateNumber = Number(dateParts.map((part) => String(part).padStart(2, "0")).join(""));
-  return String(dateNumber * 40).padStart(6, "0").slice(0, 6);
-}
-
 function unlockQuiz() {
   document.querySelector("#access-gate").hidden = true;
   document.querySelector("#quiz").hidden = false;

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Current security code</title>
+</head>
+<body>
+    <p>Current security code: <output id="code"></output></p>
+    <script src="daily-code.js?version=1.1"></script>
+    <script>
+        function updateCode() {
+            document.querySelector("#code").textContent = getDailyCode(new Date());
+        }
+        updateCode();
+        setInterval(updateCode, 1000);
+    </script>
+</body>
+</html>
